@@ -14,3 +14,14 @@ dependencies = [
     "tree-sitter-c>=0.23.0",
     "rich>=13.9.0",            # 终端进度条与彩色日志
 ]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["testcase_agent*"]
+
+[project.scripts]
+testcase-agent = "testcase_agent.cli:main"

@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: testcase-agent
+Version: 0.1.0
+Summary: Enterprise Embedded Test Case Generation & Build Agent (V1)
+Requires-Python: >=3.10
+Requires-Dist: openai>=1.50.0
+Requires-Dist: langgraph>=0.2.0
+Requires-Dist: pydantic>=2.9.0
+Requires-Dist: pydantic-settings>=2.5.0
+Requires-Dist: openpyxl>=3.1.0
+Requires-Dist: pyyaml>=6.0.0
+Requires-Dist: tree-sitter>=0.23.0
+Requires-Dist: tree-sitter-c>=0.23.0
+Requires-Dist: rich>=13.9.0
