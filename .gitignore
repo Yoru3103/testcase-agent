@@ -1,0 +1,36 @@
+# Python 环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 密钥与本地环境配置
+.env
+*.local.yaml
+
+# 运行时工作区与交付产物（严禁入库）
+workspace/*
+!workspace/.gitkeep
+output/*
+!output/.gitkeep
+
+# 嵌入式编译中间文件与固件
+*.o
+*.a
+*.so
+*.elf
+*.bin
+*.hex
+*.map
+build/
+
+# 本地大模型权重与向量索引缓存
+*.gguf
+*.safetensors
+.chroma/
+*.db
+*.sqlite3
+
+# 外部挂载的 SDK 目录（推荐用路径挂载或 git submodule，不直接拷贝源码）
+sdk/

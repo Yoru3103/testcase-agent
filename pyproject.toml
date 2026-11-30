@@ -1,0 +1,16 @@
+[project]
+name = "testcase-agent"
+version = "0.1.0"
+description = "Enterprise Embedded Test Case Generation & Build Agent (V1)"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.50.0",          # 统一调用本地 llama-server 的 OpenAI 兼容接口
+    "langgraph>=0.2.0",        # 核心确定性状态机编排
+    "pydantic>=2.9.0",         # 强类型校验用例 JSON 和工具入参
+    "pydantic-settings>=2.5.0",
+    "openpyxl>=3.1.0",         # 解析 Excel 用例表
+    "pyyaml>=6.0.0",           # 读取安全护栏与配置文件
+    "tree-sitter>=0.23.0",     # 阶段二：解析 SDK 头文件 AST
+    "tree-sitter-c>=0.23.0",
+    "rich>=13.9.0",            # 终端进度条与彩色日志
+]
