@@ -6,6 +6,7 @@ from openai import APIError
 
 from .agent.llm import model_from_env
 from.sandbox.build_case import build_case
+from.testcase.workflow import run_case
 
 
 def main() -> int:
@@ -16,6 +17,12 @@ def main() -> int:
     build.add_argument("--target", required=True)
     build.add_argument("--sdk-prefix", type=Path, required=True)
     build.add_argument("--source", type=Path, required=True)
+    
+    run = commands.add_parser("run-case", help="生成并构建一条 C 用例")
+    run.add_argument("--target", required=True)
+    run.add_argument("--sdk-prefix", type=Path, required=True)
+    run.add_argument("--case", dest="case_path", type=Path, required=True)
+    
     args = parser.parse_args()
 
     if args.command == "build-case":
@@ -25,6 +32,20 @@ def main() -> int:
             )
         except (KeyError, OSError, ValueError) as exc:
             parser.exit(2, f"构建入口错误：{exc}\n")
+
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["status"] == "built" else 1
+    
+    if args.command == "run-case":
+        try:
+            result = run_case(
+                Path.cwd(), args.target, args.sdk_prefix,
+                args.case_path, model_from_env(),
+            )
+        except APIError as exc:
+            parser.exit(1, f"模型请求失败：{type(exc).__name__}\n")
+        except (KeyError, OSError, ValueError, RuntimeError) as exc:
+            parser.exit(1, f"用例执行失败：{exc}\n")
 
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["status"] == "built" else 1

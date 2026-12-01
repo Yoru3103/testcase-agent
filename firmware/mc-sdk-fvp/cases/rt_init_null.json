@@ -1,0 +1,19 @@
+{
+  "case_id": "TC_RT_INIT_NULL",
+  "steps": [
+    "调用 mc_rt_board_init() 初始化目标板，成功后继续",
+    "将 mc_rt_context *ctx 初始化为 NULL",
+    "调用 mc_rt_init(NULL, &ctx) 并记录实际返回值"
+  ],
+  "expected": [
+    "返回值等于 MC_RT_INVALID_ARGUMENT，数值为 -1",
+    "ctx 仍为空",
+    "根据实际返回值和 ctx 状态计算 PASS 或 FAIL",
+    "通过时打印 TC_RT_INIT_NULL PASS expected=-1 actual=-1 ctx_null=1"
+  ],
+  "sdk_context": [
+    "mc_runtime.h 提供 mc_rt_context、mc_rt_status、mc_rt_init 和状态码",
+    "mc_sse320_fvp.h 声明 mc_rt_status mc_rt_board_init(void)",
+    "成功完成板级初始化后，通过 UART 输出结果，最后调用 putchar(4) 和 fflush(stdout) 结束 FVP 运行"
+  ]
+}
