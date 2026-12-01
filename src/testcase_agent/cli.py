@@ -1,27 +1,38 @@
 import argparse
 import json
 from pathlib import Path
+from zipfile import BadZipFile
 
 from openai import APIError
 
 from .agent.llm import model_from_env
 from.sandbox.build_case import build_case
 from.testcase.workflow import run_case
+from .ingest.excel import import_cases
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="testcase-agent")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("llm-smoke", help="测试模型 API 连通性")
+
+    ## 构建项目
     build = commands.add_parser("build-case", help="在 Docker 中构建一条 C 用例")
     build.add_argument("--target", required=True)
     build.add_argument("--sdk-prefix", type=Path, required=True)
     build.add_argument("--source", type=Path, required=True)
-    
+
+    ## 调用模型生成代码
     run = commands.add_parser("run-case", help="生成并构建一条 C 用例")
     run.add_argument("--target", required=True)
     run.add_argument("--sdk-prefix", type=Path, required=True)
     run.add_argument("--case", dest="case_path", type=Path, required=True)
+
+    ## Excel导入
+    ingest = commands.add_parser("import-cases", help="导入 Excel 用例表")
+    ingest.add_argument("--workbook", type=Path, required=True)
+    ingest.add_argument("--sheet", default="cases")
+    ingest.add_argument("--output-dir", type=Path, required=True)
 
     args = parser.parse_args()
 
@@ -49,6 +60,15 @@ def main() -> int:
 
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["status"] == "built" else 1
+
+    if args.command == "import-cases":
+        try:
+            report = import_cases(args.workbook, args.sheet, args.output_dir)
+        except (BadZipFile, OSError, ValueError) as exc:
+            parser.exit(2, f"用例表导入失败：{exc}\n")
+
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0 if report["ready_count"] else 1    
 
     try:
         reply = model_from_env().complete(
