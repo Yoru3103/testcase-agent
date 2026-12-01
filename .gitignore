@@ -34,3 +34,6 @@ build/
 
 # 外部挂载的 SDK 目录（推荐用路径挂载或 git submodule，不直接拷贝源码）
 sdk/
+
+# IDE或编辑器相关
+.vscode/
