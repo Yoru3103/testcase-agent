@@ -1,2 +1,0 @@
-[console_scripts]
-testcase-agent = testcase_agent.cli:main
