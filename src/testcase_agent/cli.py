@@ -22,7 +22,7 @@ def main() -> int:
     run.add_argument("--target", required=True)
     run.add_argument("--sdk-prefix", type=Path, required=True)
     run.add_argument("--case", dest="case_path", type=Path, required=True)
-    
+
     args = parser.parse_args()
 
     if args.command == "build-case":
