@@ -1,0 +1,4 @@
+{
+  "adapter": "mc-sdk-fvp",
+  "builder_image": "testcase-agent/mc-sdk-fvp:13.3.1"
+}

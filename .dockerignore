@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!constraints.txt
+!src/
+!src/**
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*

@@ -1,0 +1,9 @@
+services:
+  agent:
+    build:
+      context: .
+    environment:
+      TESTCASE_LLM_PROVIDER: "${TESTCASE_LLM_PROVIDER:-deepseek}"
+      TESTCASE_LLM_BASE_URL: "${TESTCASE_LLM_BASE_URL:-https://api.deepseek.com}"
+      TESTCASE_LLM_MODEL: "${TESTCASE_LLM_MODEL:-deepseek-flash}"
+      TESTCASE_LLM_API_KEY: "${TESTCASE_LLM_API_KEY:-}"
