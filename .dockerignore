@@ -5,6 +5,9 @@
 !constraints.txt
 !src/
 !src/**
+!config/
+!config/review/
+!config/review/**
 **/__pycache__/
 **/*.pyc
 **/.env

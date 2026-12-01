@@ -19,13 +19,45 @@ Test Case Agent 面向嵌入式 SDK 和驱动工程。V1 的目标是从 SDK、�
 | [sandbox](src/testcase_agent/sandbox/) | 封装固定构建入口，向工作流返回结构化构建结果。当前可以直接调用 [Docker 构建脚本](scripts/build_mc_sdk_case.sh)。 |
 | [delivery](src/testcase_agent/delivery/) | 规划汇总用例状态和验证证据。现有脚本已按运行目录保存构建产物。 |
 
-## SDK／驱动代码审查（规划）
+## SDK／驱动代码审查
 
-![SDK 与驱动代码审查框图，展示准备源码上下文、运行工具、模型分析和核查证据的调用关系](docs/images/code-review-architecture.png)
+![Phase 1–2 当前实现流程：固定输入、组织上下文、静态检查、模型分析、候选核查与报告](docs/review/images/review-flow.png)
 
-代码审查接收 SDK 或驱动源码、审查范围及可用的接口和板级资料。提供 Git 差异时，优先检查变更及其影响的接口和调用方。提供了可复现的构建配置时，可在 Docker 中运行静态分析、编译或现有测试，为模型补充工具证据。
+Phase 1–2 已提供独立 `review` 入口：固定只读源码快照、按语义切分 C 代码上下文（直接 `#include` 的头文件优先纳入）、可选调用 `Cppcheck 2.10` Docker 静态检查器、调用模型分析并强制核对快照哈希、行号、原样引用和证据 ID，输出分离 `run_status` 与 `coverage` 的 `report.json` / `report.md`。
 
-模型根据源码和工具诊断提出候选问题，工作流回查文件位置、触发条件和验证结果。每条报告项应包含路径和行号、实际行为、预期行为及依据、影响和建议。需要目标板、工具链或运行数据才能确认的问题记为待验证。审查与用例生成共用 SDK 资料读取、模型接口和 Docker 执行能力。
+- **架构与交接文档**：当前实装流程见 **[图文概览](docs/review/overview.html)**（[仓库阅读版](docs/review/overview.md)）与 **[实现与 AI 交接报告](docs/review/IMPLEMENTATION.md)**；后续目标架构见 **[代码审查总体架构图](docs/images/code-review-architecture-v2.png)**（矢量源 [SVG](docs/images/code-review-architecture.svg)）。
+- **已验证冒烟基线**：`Cppcheck 2.10` 静态基线与 `DeepSeek`（`deepseek-flash`）在 9 个冻结冒烟样例上的独立审查基线均已跑通（3/3 缺陷召回、0/4 干净文件误报、3/3 定位精确；仅代表极小冒烟样例，不代表生产 SDK 准确率）。本地 `Qwen3-0.6B` 已验证推理与 `llm-smoke`，开源 30B 级模型审查效果待内网部署后实测。
+
+不依赖模型的最短静态验证入口（仓库根目录执行）：
+
+```bash
+docker build -f docker/Dockerfile.code-review -t testcase-agent/code-review:1 .
+PYTHONPATH=src .venv/bin/python -m testcase_agent.cli review \
+    --source-root tests/review/dev_fixtures --paths null_pointer.c \
+    --static-only --static-check required \
+    --analysis-config config/review/analysis-generic32.json
+```
+
+增量补丁（Git／SVN 文本补丁 + 可选 `--head-manifest`）与模型辅助审查：
+
+```bash
+PYTHONPATH=src .venv/bin/python -m testcase_agent.cli review \
+    --source-root <源码根目录> --paths <受审路径> \
+    --diff-file <change.patch> --head-manifest <head.json> \
+    --model-profile <model-profile.json> \
+    --static-check auto --analysis-config config/review/analysis-generic32.json
+```
+
+冻结冒烟基准评估（支持 `static`、`live`、`hybrid` 三种模式）：
+
+```bash
+.venv/bin/python scripts/evaluate_review.py \
+    --backend hybrid \
+    --model-profile <model-profile.json> \
+    --output-root output/review-evaluation-hybrid
+```
+
+FVP／实板执行、Git／SVN 自动命令入口、Testcase 草案交接属于后续工作；本轮保留既有 `build-case`。
 
 ## 构建和验证
 

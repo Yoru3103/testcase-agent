@@ -25,3 +25,10 @@ include = ["testcase_agent*"]
 
 [project.scripts]
 testcase-agent = "testcase_agent.cli:main"
+
+[project.optional-dependencies]
+review-dev = ["pytest>=8", "cairosvg>=2.7", "fonttools>=4"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests/review"]

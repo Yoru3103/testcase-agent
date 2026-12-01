@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1240" width="1600" height="1240">
+  <defs>
+    <style>
+      .font-sans {
+        font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Hiragino Sans GB", "WenQuanYi Micro Hei", sans-serif;
+      }
+      .title { font-size: 34px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 15px; font-weight: 400; fill: #475569; }
+      .layer-pill-text { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+      .hint-pill-text { font-size: 14px; font-weight: 700; fill: #166534; }
+      .card-title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .card-sub { font-size: 13px; font-weight: 400; fill: #475569; }
+      .wf-title { font-size: 19px; font-weight: 700; fill: #14532D; }
+      .step-text { font-size: 14.5px; font-weight: 500; fill: #1E293B; }
+      .ctx-text { font-size: 14px; font-weight: 500; fill: #1E293B; }
+      .wf-note { font-size: 13px; font-weight: 600; fill: #DC2626; }
+      .purple-note { font-size: 14px; font-weight: 500; fill: #6B21A8; }
+      .tag-blue { font-size: 12px; font-weight: 600; fill: #1D4ED8; }
+      .tag-green { font-size: 12px; font-weight: 600; fill: #15803D; }
+      .tag-purple { font-size: 12px; font-weight: 600; fill: #6B21A8; }
+      .tag-teal { font-size: 12px; font-weight: 600; fill: #0F766E; }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7E22CE"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1600" height="1240" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="800" y="54" text-anchor="middle" class="font-sans title">代码审查 Agent V1 总体架构图</text>
+  <text x="800" y="84" text-anchor="middle" class="font-sans subtitle">基于确定性工具证据、多视角受控分析与独立核查，输出可追溯报告与验证用例草案</text>
+
+  <!-- ==================== Layer 1: Blue ==================== -->
+  <rect x="32" y="108" width="1536" height="192" rx="16" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.8"/>
+  <rect x="48" y="120" width="264" height="34" rx="8" fill="#1D4ED8"/>
+  <text x="64" y="143" class="font-sans layer-pill-text">1. 审查输入与工程资料</text>
+
+  <!-- Card 1A -->
+  <rect x="64" y="170" width="292" height="100" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="210" y="208" text-anchor="middle" class="font-sans card-title">SDK / 驱动源码与差异</text>
+  <text x="210" y="238" text-anchor="middle" class="font-sans card-sub">Git Diff · 目录模块 · 审查范围</text>
+
+  <line x1="356" y1="220" x2="402" y2="220" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Card 1B -->
+  <rect x="408" y="170" width="340" height="100" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="578" y="208" text-anchor="middle" class="font-sans card-title">源码索引与契约提取</text>
+  <text x="578" y="238" text-anchor="middle" class="font-sans card-sub">AST 符号 · 调用关系 · 头文件接口</text>
+
+  <!-- Card 1C -->
+  <rect x="796" y="170" width="264" height="100" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="928" y="208" text-anchor="middle" class="font-sans card-title">目标配置与审查规则</text>
+  <text x="928" y="238" text-anchor="middle" class="font-sans card-sub">目标板 · 构建配置 · YAML 规则集</text>
+
+  <line x1="1060" y1="220" x2="1106" y2="220" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Card 1D -->
+  <rect x="1112" y="170" width="424" height="100" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="1324" y="208" text-anchor="middle" class="font-sans card-title">审查单元与检查规划</text>
+  <text x="1324" y="238" text-anchor="middle" class="font-sans card-sub">语义切分单元 · 工具与降级策略</text>
+
+  <!-- ==================== Layer 2: Green ==================== -->
+  <rect x="32" y="338" width="1536" height="430" rx="16" fill="#ECFDF5" stroke="#4ADE80" stroke-width="1.8"/>
+  <rect x="48" y="350" width="250" height="34" rx="8" fill="#166534"/>
+  <text x="64" y="373" class="font-sans layer-pill-text">2. 核心状态机编排层</text>
+
+  <rect x="706" y="350" width="498" height="34" rx="8" fill="#DCFCE7" stroke="#4ADE80" stroke-width="1.5"/>
+  <text x="955" y="372" text-anchor="middle" class="font-sans hint-pill-text">无构建环境时自动优雅降级，显式记录检查缺口</text>
+
+  <!-- Left Workflow -->
+  <rect x="64" y="414" width="536" height="324" rx="14" fill="#F7FEF9" stroke="#22C55E" stroke-width="1.8"/>
+  <text x="332" y="446" text-anchor="middle" class="font-sans wf-title">确定性证据收集工作流</text>
+
+  <rect x="92" y="464" width="480" height="48" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="332" y="493" text-anchor="middle" class="font-sans step-text">定位变更符号、头文件与调用影响面</text>
+  <line x1="332" y1="512" x2="332" y2="530" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <rect x="92" y="534" width="480" height="48" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="332" y="563" text-anchor="middle" class="font-sans step-text">按配置在沙箱运行编译与静态分析</text>
+  <line x1="332" y1="582" x2="332" y2="600" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <rect x="92" y="604" width="480" height="48" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="332" y="633" text-anchor="middle" class="font-sans step-text">归一化工具诊断与源码上下文切片</text>
+
+  <text x="332" y="696" text-anchor="middle" class="font-sans wf-note">有沙箱则收集工具诊断 · 无构建环境则降级并记缺口</text>
+
+  <!-- Middle Shared State -->
+  <rect x="664" y="444" width="272" height="264" rx="14" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.8"/>
+  <text x="800" y="484" text-anchor="middle" class="font-sans wf-title">结构化审查上下文</text>
+  <text x="800" y="534" text-anchor="middle" class="font-sans ctx-text">语义 Review Units · Diff 映射</text>
+  <text x="800" y="570" text-anchor="middle" class="font-sans ctx-text">AST 符号表 · 头文件接口契约</text>
+  <text x="800" y="606" text-anchor="middle" class="font-sans ctx-text">标准化工具诊断 · 环境缺口记录</text>
+  <text x="800" y="642" text-anchor="middle" class="font-sans ctx-text">YAML 审查规则 · 误报抑制白名单</text>
+
+  <!-- Left -> Middle Arrow -->
+  <line x1="600" y1="576" x2="660" y2="576" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="602" y="546" width="60" height="22" rx="5" fill="#FFFFFF" stroke="#4ADE80" stroke-width="1.2"/>
+  <text x="632" y="561" text-anchor="middle" class="font-sans tag-green">汇总证据</text>
+
+  <!-- Middle -> Right Arrow -->
+  <line x1="936" y1="576" x2="996" y2="576" stroke="#16A34A" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="932" y="546" width="72" height="22" rx="5" fill="#FFFFFF" stroke="#4ADE80" stroke-width="1.2"/>
+  <text x="968" y="561" text-anchor="middle" class="font-sans tag-green">读取上下文</text>
+
+  <!-- Right Workflow -->
+  <rect x="1000" y="414" width="536" height="324" rx="14" fill="#F7FEF9" stroke="#22C55E" stroke-width="1.8"/>
+  <text x="1268" y="446" text-anchor="middle" class="font-sans wf-title">多视角审查与独立核查工作流</text>
+
+  <rect x="1024" y="464" width="466" height="48" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="1257" y="493" text-anchor="middle" class="font-sans step-text">多视角并行分析（契约 · 内存 UB · 嵌入式硬件）</text>
+  <line x1="1257" y1="512" x2="1257" y2="530" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <rect x="1024" y="534" width="466" height="48" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="1257" y="563" text-anchor="middle" class="font-sans step-text">受控步数内调用只读代码工具按需查证</text>
+  <line x1="1257" y1="582" x2="1257" y2="600" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <rect x="1024" y="604" width="466" height="48" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="1257" y="633" text-anchor="middle" class="font-sans step-text">硬门禁核对行号符号 + 独立 Verifier 反证去噪</text>
+
+  <!-- Orange Bounded Loop Arrow -->
+  <path d="M 1490 558 L 1516 558 L 1516 488 L 1494 488" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+  <text x="1268" y="696" text-anchor="middle" class="font-sans wf-note">有界步数受控查证 · 无法静态证实则标为待验证</text>
+
+  <!-- Layer 1 -> Layer 2 Blue Buses -->
+  <path d="M 210 270 L 210 314 L 578 314 L 578 270" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+  <line x1="360" y1="314" x2="360" y2="410" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="292" y="301" width="136" height="24" rx="6" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="360" y="317" text-anchor="middle" class="font-sans tag-blue">源码与影响上下文</text>
+
+  <path d="M 928 270 L 928 314 L 1324 314 L 1324 270" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+  <line x1="1268" y1="314" x2="1268" y2="410" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="1206" y="301" width="124" height="24" rx="6" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="1268" y="317" text-anchor="middle" class="font-sans tag-blue">审查单元与规则</text>
+
+  <!-- ==================== Layer 3: Purple ==================== -->
+  <rect x="32" y="804" width="1536" height="224" rx="16" fill="#FAF5FF" stroke="#C084FC" stroke-width="1.8"/>
+  <rect x="48" y="816" width="276" height="34" rx="8" fill="#6B21A8"/>
+  <text x="64" y="839" class="font-sans layer-pill-text">3. 共享底座与工具执行层</text>
+  <text x="644" y="839" class="font-sans purple-note">紫色箭头指向被调用方，执行结果沿调用关系返回工作流</text>
+
+  <!-- Row 1 Left Card -->
+  <rect x="64" y="864" width="720" height="68" rx="10" fill="#FFFFFF" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="424" y="892" text-anchor="middle" class="font-sans card-title">AST 源码索引与只读查询</text>
+  <text x="424" y="917" text-anchor="middle" class="font-sans card-sub">tree-sitter-c 符号定义 · 调用引用 · 行号与片段核验</text>
+
+  <!-- Row 1 Right Card -->
+  <rect x="816" y="864" width="720" height="68" rx="10" fill="#FFFFFF" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="1176" y="892" text-anchor="middle" class="font-sans card-title">共享模型服务</text>
+  <text x="1176" y="917" text-anchor="middle" class="font-sans card-sub">DeepSeek API / 内网模型 · 支持结构化输出与有界工具调用</text>
+
+  <!-- Row 2 Full Card -->
+  <rect x="64" y="946" width="1472" height="66" rx="10" fill="#FFFFFF" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="800" y="973" text-anchor="middle" class="font-sans card-title">Docker 静态检查执行器</text>
+  <text x="800" y="998" text-anchor="middle" class="font-sans card-sub">只读挂载运行 GCC -fanalyzer / cppcheck / clang-tidy · 返回编译日志、诊断与测试状态</text>
+
+  <!-- Layer 2 -> Layer 3 Purple Call Arrows -->
+  <!-- 1: Left workflow -> Docker static checker -->
+  <path d="M 120 738 L 120 784 L 40 784 L 40 979 L 60 979" fill="none" stroke="#7E22CE" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="72" y="772" width="100" height="24" rx="6" fill="#FFFFFF" stroke="#C084FC" stroke-width="1.4"/>
+  <text x="122" y="788" text-anchor="middle" class="font-sans tag-purple">调用静态检查</text>
+
+  <!-- 2: Left workflow -> AST index -->
+  <line x1="360" y1="738" x2="360" y2="860" stroke="#7E22CE" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="320" y="772" width="80" height="24" rx="6" fill="#FFFFFF" stroke="#C084FC" stroke-width="1.4"/>
+  <text x="360" y="788" text-anchor="middle" class="font-sans tag-purple">调用索引</text>
+
+  <!-- 3: Right workflow -> AST read-only verification -->
+  <path d="M 1060 738 L 1060 784 L 600 784 L 600 860" fill="none" stroke="#7E22CE" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="790" y="772" width="80" height="24" rx="6" fill="#FFFFFF" stroke="#C084FC" stroke-width="1.4"/>
+  <text x="830" y="788" text-anchor="middle" class="font-sans tag-purple">只读查证</text>
+
+  <!-- 4: Right workflow -> Shared LLM service -->
+  <line x1="1300" y1="738" x2="1300" y2="860" stroke="#7E22CE" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="1260" y="772" width="80" height="24" rx="6" fill="#FFFFFF" stroke="#C084FC" stroke-width="1.4"/>
+  <text x="1300" y="788" text-anchor="middle" class="font-sans tag-purple">调用模型</text>
+
+  <!-- ==================== Layer 4: Slate ==================== -->
+  <rect x="32" y="1062" width="1536" height="146" rx="16" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.8"/>
+  <rect x="48" y="1074" width="264" height="34" rx="8" fill="#334155"/>
+  <text x="64" y="1097" class="font-sans layer-pill-text">4. 审查归档与用例联动</text>
+
+  <!-- Left Delivery Card -->
+  <rect x="64" y="1122" width="720" height="70" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="424" y="1151" text-anchor="middle" class="font-sans card-title">审查报告与证据包</text>
+  <text x="424" y="1176" text-anchor="middle" class="font-sans card-sub">Markdown · JSON · SARIF 报告 · 分级发现 · 工具日志与环境缺口</text>
+
+  <!-- Right Delivery Card -->
+  <rect x="816" y="1122" width="720" height="70" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="1176" y="1151" text-anchor="middle" class="font-sans card-title">验证用例草案（联动 Testcase）</text>
+  <text x="1176" y="1176" text-anchor="middle" class="font-sans card-sub">待验证项与高危边界 → 结构化用例草案 · 衔接构建与 FVP 实证</text>
+
+  <!-- Outer Teal Archive Lines -->
+  <path d="M 64 680 L 16 680 L 16 1156 L 60 1156" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <rect x="4" y="860" width="24" height="116" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="16" y="918" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 16 918)" class="font-sans tag-teal">证据与缺口归档</text>
+
+  <path d="M 1536 680 L 1584 680 L 1584 1156 L 1540 1156" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <rect x="1572" y="860" width="24" height="116" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="1584" y="918" text-anchor="middle" dominant-baseline="central" transform="rotate(90 1584 918)" class="font-sans tag-teal">报告与用例交付</text>
+</svg>

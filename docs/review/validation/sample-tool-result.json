@@ -1,0 +1,62 @@
+{
+  "tool": "cppcheck",
+  "status": "completed",
+  "snapshot_id": "a6a95cb6bca9b793ebc6efa53a4b20419e70f7b8705630d3326cac26957d18f5",
+  "target_id": "generic-c11-32bit-fixtures",
+  "config_sha256": "96e242512a8bac32f87ac32b66393d6dd7e11ce8bfb29ee7bd9eec2cb1c1b766",
+  "image": "testcase-agent/code-review:1",
+  "image_id": "sha256:1f35503f45e542b9dc7d27b27ff4eb738a7c51f9166675df0901a698bc2d008b",
+  "version": "Cppcheck 2.10",
+  "exit_code": 0,
+  "duration_sec": 1.04,
+  "reason": null,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--pids-limit=64",
+    "--memory=512m",
+    "--cpus=1.0",
+    "--user",
+    "1000:1000",
+    "--tmpfs",
+    "/tmp:rw,noexec,nosuid,size=64m",
+    "--name",
+    "testcase-review-b0fec03817404d91",
+    "--mount",
+    "type=bind,source=/home/mokuroo/documents/agent-mc/testcase-agent/output/review-evaluation/review-dolyk2_w/snapshot,target=/src,readonly",
+    "--workdir=/src",
+    "sha256:1f35503f45e542b9dc7d27b27ff4eb738a7c51f9166675df0901a698bc2d008b",
+    "--xml",
+    "--xml-version=2",
+    "--enable=warning,performance,portability,information",
+    "--std=c11",
+    "--platform=unix32",
+    "--error-exitcode=0",
+    "/src/null_bad.c"
+  ],
+  "logs": {
+    "stdout": "tools/cppcheck.stdout.log",
+    "stderr": "tools/cppcheck.stderr.log"
+  },
+  "input_files": [
+    "null_bad.c"
+  ],
+  "diagnostics": [
+    {
+      "diagnostic_id": "DIAG:0001",
+      "tool": "cppcheck",
+      "rule_id": "nullPointer",
+      "severity": "error",
+      "message": "Null pointer dereference: sample",
+      "file_path": "null_bad.c",
+      "line": 4
+    }
+  ],
+  "limitations": []
+}

@@ -1,0 +1,15 @@
+{
+  "dataset_version": "1.0",
+  "notes": "Small frozen smoke benchmark, not an estimate of production SDK review quality. Context-dependent cases are unscored and require human assessment.",
+  "cases": [
+    {"path": "null_bad.c", "kind": "defect", "expected": [{"start": 4, "end": 4, "static_rule_ids": ["nullPointer"]}]},
+    {"path": "null_fixed.c", "kind": "clean", "expected": []},
+    {"path": "bounds_bad.c", "kind": "defect", "expected": [{"start": 4, "end": 4, "static_rule_ids": ["arrayIndexOutOfBounds"]}]},
+    {"path": "bounds_fixed.c", "kind": "clean", "expected": []},
+    {"path": "leak_bad.c", "kind": "defect", "expected": [{"start": 6, "end": 7, "static_rule_ids": ["memleak"]}]},
+    {"path": "leak_fixed.c", "kind": "clean", "expected": []},
+    {"path": "contract_ok.c", "kind": "clean", "expected": []},
+    {"path": "conditional.c", "kind": "needs_context", "expected": []},
+    {"path": "needs_context.c", "kind": "needs_context", "expected": []}
+  ]
+}

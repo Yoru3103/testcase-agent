@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-12-01T15:23:50+08:00",
+  "model_family": "Qwen3-0.6B",
+  "quantization": "Q8_0",
+  "container": "testcase-llm-smoke",
+  "base_url": "http://127.0.0.1:8080/v1",
+  "model_id": "review-smoke",
+  "context_window": 16384,
+  "health": {
+    "status": "ok"
+  },
+  "actual_inference_reply": "OK.",
+  "project_command": "PYTHONPATH=src .venv/bin/python -m testcase_agent.cli llm-smoke",
+  "project_output": "TESTCASE_AGENT_OK",
+  "exit_code": 0,
+  "full_review_structured_output_verified": false,
+  "semantic_review_quality_evaluated": false,
+  "cache_directory_observed": "/root/.cache/huggingface"
+}

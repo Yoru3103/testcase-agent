@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.10"/>
+    <errors>
+        <error id="nullPointer" severity="error" msg="Null pointer dereference: sample" verbose="Null pointer dereference: sample" cwe="476" file0="/src/null_bad.c">
+            <location file="/src/null_bad.c" line="4" column="13" info="Null pointer dereference"/>
+            <location file="/src/null_bad.c" line="3" column="19" info="Assignment &apos;sample=0&apos;, assigned value is 0"/>
+            <symbol>sample</symbol>
+        </error>
+    </errors>
+</results>

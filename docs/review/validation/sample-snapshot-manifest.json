@@ -1,0 +1,15 @@
+{
+  "snapshot_id": "a6a95cb6bca9b793ebc6efa53a4b20419e70f7b8705630d3326cac26957d18f5",
+  "files": [
+    {
+      "path": "null_bad.c",
+      "sha256": "91de877f02a98b4409102dfc3459588f4c8e00993bd66fc2e5102cbfc1e7fd94",
+      "role": "target",
+      "line_count": 5,
+      "byte_count": 67,
+      "evidence_id": "SRC:null_bad.c"
+    }
+  ],
+  "skipped_files": [],
+  "omitted_context": []
+}

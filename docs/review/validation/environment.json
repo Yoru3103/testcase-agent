@@ -1,0 +1,66 @@
+{
+  "recorded_at": "2026-12-01T14:41:22+08:00",
+  "python": "3.12.3",
+  "packages": {
+    "pydantic": "2.14.4",
+    "openai": "3.60.0",
+    "tree-sitter": "0.27.0",
+    "tree-sitter-c": "0.24.2",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0",
+    "cairosvg": "2.9.1",
+    "fonttools": "4.69.1"
+  },
+  "tests": {
+    "full_suite": "53 passed",
+    "ordinary_suite": "50 passed, 3 skipped",
+    "docker_integration": true,
+    "localhost_protocol_integration": true,
+    "protocol_server_is_inference_model": false
+  },
+  "static_checker": {
+    "version": "Cppcheck 2.10",
+    "image": "testcase-agent/code-review:1",
+    "image_id": "sha256:1f35503f45e542b9dc7d27b27ff4eb738a7c51f9166675df0901a698bc2d008b"
+  },
+  "model": {
+    "selected": "local Qwen3-0.6B Q8_0 / llama-server",
+    "live_endpoint_status": "health and real inference verified",
+    "live_inference_run": true,
+    "live_semantic_evaluation_run": false,
+    "base_url": "http://127.0.0.1:8080/v1",
+    "model_id": "review-smoke",
+    "structured_review_development_trial_run": true,
+    "structured_candidate_format_verified": true,
+    "review_candidate_evidence_checks_passed": false
+  },
+  "package_source_sha256": {
+    "src/testcase_agent/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/testcase_agent/agent/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/testcase_agent/agent/llm.py": "d3e5de13107d9ec1daa9bab20fd486433b42f1d6b8095082e5d7d0bf75fa0b72",
+    "src/testcase_agent/cli.py": "6c7926dece943d219be3a8e479e16333f73c0cacdaab5736c33655511e83288d",
+    "src/testcase_agent/codebase/__init__.py": "225cba019790ecfa4bc6f26ee09a12e76e3a1443e1b33e786b235a64f696db54",
+    "src/testcase_agent/codebase/patch.py": "987b218f339c8ecb0f86a202baf52faf251ec7cfb2c0f93e1884bed2997c2e97",
+    "src/testcase_agent/codebase/snapshot.py": "b2fba638986cbe4d3a1994a81181829c9d06d2ce52d4d2b758377329234922fa",
+    "src/testcase_agent/delivery/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/testcase_agent/ingest/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/testcase_agent/review/__init__.py": "a3ed4c155c1df3ba67e567a896c462ba770b3bd934401365e7373fd327fdede4",
+    "src/testcase_agent/review/context.py": "02abfaf518a3af072f18d6125e161b75fb6df63f9ebae7340e2a1763b6711c63",
+    "src/testcase_agent/review/models.py": "f2060ef1415a013b50b440922c06246a59993385d1f28bb0977de37171e38078",
+    "src/testcase_agent/review/prompts.py": "9ac796378ebeb2601534a638a24024504e62bd97665d3fcb33736c52868075d0",
+    "src/testcase_agent/review/report.py": "08055971dbc83ffd092952933f15b42b3807718dc2756e802d2b316c6fcd8302",
+    "src/testcase_agent/review/rules.py": "981aaed05b06853a8b01105a730d54cb4cf1458a5fcff2a08f3edc6756fc4115",
+    "src/testcase_agent/review/runner.py": "7afcc5b19cc343c3200caffc38e3e0f6178eea01c3ca2f4778ff09de59a849c0",
+    "src/testcase_agent/review/verifier.py": "74deafaffc7b01c8c240505c072fb771f1715faa66038acbe15b4470b0e36e23",
+    "src/testcase_agent/sandbox/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/testcase_agent/sandbox/build_case.py": "217fcf94ff90eb0a45af32c49db75836f149a4681f0ee7f3a1bcec2f6d3653fd",
+    "src/testcase_agent/sandbox/static_check.py": "3f243163015bd9521c193033407bea9514b0a6ce274412850f90d9c7ca1c9cd2"
+  },
+  "agent_image": {
+    "tag": "testcase-agent/agent-review:phase2",
+    "image_id": "sha256:d4b483dc7e5500a05f2f601dac66b5a7b7532f5f964f89a04f7b535f160cb5ed",
+    "pip_check": "passed",
+    "packaged_workflow_smoke": "passed; no live inference",
+    "checker_containers_left_running": false
+  }
+}

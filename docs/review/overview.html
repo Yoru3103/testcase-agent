@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代码审查自动化工程概览</title>
+<style>
+body{margin:0;background:#fff;color:#183143;font:17px/1.8 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main{max-width:1280px;margin:auto;padding:36px 24px 56px}
+h1{font-size:32px;line-height:1.4;margin:0 0 12px}h2{font-size:23px;margin:36px 0 12px}
+p{max-width:1040px;margin:12px 0}a{color:#25618c;text-underline-offset:4px}
+figure{margin:26px 0}img{display:block;width:100%;height:auto}figcaption{font-size:14px;color:#536976;margin:8px 0}
+.status{border-left:4px solid #98621b;padding-left:16px}.links{font-size:15px}
+@media(max-width:600px){main{padding:20px 12px}h1{font-size:26px}body{font-size:16px}}
+@media print{main{padding:0}figure{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body><main>
+<h1>代码审查自动化工程概览</h1>
+<p>Phase 1–2 已增加独立审查入口、固定源码副本、模型适配、静态工具执行和可追溯报告。原有测试用例构建入口保留。</p>
+<figure>
+<img src="images/review-flow.svg" alt="代码审查六步流程：固定输入、组织上下文、运行静态工具、调用模型、核查候选、交付报告">
+<figcaption>主流程已实现；真实 Cppcheck 容器已验证，真实模型推理效果仍待实测。<a href="images/review-flow.png">打开 PNG</a> · <a href="images/review-flow.svg">打开 SVG</a></figcaption>
+</figure>
+<h2>工具执行与测试构建的边界</h2>
+<p>工作流决定步骤和终止条件；模型提出候选，工具返回诊断与日志。测试构建已有独立入口，测试生成交接和 FVP／实板执行尚未连接。</p>
+<figure>
+<img src="images/toolchain-boundary.svg" alt="模型服务、审查工作流和 Cppcheck 之间已实现调用；通向测试生成、构建和运行的虚线表示后续工作">
+<figcaption>实线表示本轮审查能力；虚线表示后续联动。<a href="images/toolchain-boundary.png">打开 PNG</a> · <a href="images/toolchain-boundary.svg">打开 SVG</a></figcaption>
+</figure>
+<h2>验证结果与阅读方式</h2>
+<p>Cppcheck 2.10 已在 Docker 中运行：小型冻结样例中，3 个已标注缺陷均被定位，4 份正常／修复样例没有计分告警；另有 2 份依赖上下文的样例不计分。该结果仅说明工具接入和这些样例的表现。</p>
+<p class="status">本地 Qwen3-0.6B 已返回真实推理结果，项目 llm-smoke 验证通过。完整审查的结构化输出与语义效果仍待评估；源码引用和静态告警也不能代替运行复现。</p>
+<p>完整 review 开发样例已试跑：Cppcheck 定位到第 4 行空指针解引用；小模型虽生成合法 JSON，仍因源码引用不符被拦截。当前不宜将它用于实际审查。<a href="validation/live-review-smoke.json">查看实际试跑记录</a></p>
+<p><a href="LOCAL_MODEL_CHECK.md">不知道是否安装了本地模型服务？查看检查方法。</a></p>
+<p>“完成”表示声明范围内流程结束；“部分完成”表示存在覆盖缺口；“失败”表示关键步骤未完成。这些状态均不自动批准代码。</p>
+<p class="links"><a href="validation/README.md">验证材料</a> · <a href="IMPLEMENTATION.md">实现与 AI 交接报告</a> · <a href="overview.md">仓库阅读版</a></p>
+</main></body></html>

@@ -1,0 +1,3 @@
+Agent image: sha256:d4b483dc7e5500a05f2f601dac66b5a7b7532f5f964f89a04f7b535f160cb5ed
+No broken requirements found.
+Packaged prompt/runner/rules hashes match; writable output and missing-model failure reporting passed.

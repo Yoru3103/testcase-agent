@@ -1,0 +1,176 @@
+{
+  "dataset_version": "1.0",
+  "backend": "static",
+  "benchmark_scope": "tiny frozen smoke fixtures; not production SDK accuracy",
+  "metrics": {
+    "expected_defects": 3,
+    "matched_defects": 3,
+    "range_and_label_recall": 1.0,
+    "clean_files": 4,
+    "flagged_clean_files": 0,
+    "clean_file_false_positive_rate": 0.0,
+    "scored_predictions": 3,
+    "unmatched_predictions": 0,
+    "range_match_precision": 1.0,
+    "failed_runs": 0,
+    "partial_runs": 0,
+    "duration_sec": 8.632
+  },
+  "not_automatically_scored": [
+    "semantic validity of model findings",
+    "appropriateness of needs_verification",
+    "context-dependent cases"
+  ],
+  "cases": [
+    {
+      "path": "null_bad.c",
+      "kind": "defect",
+      "run_status": "completed",
+      "predictions": [
+        {
+          "start": 4,
+          "end": 4,
+          "rule": "nullPointer"
+        }
+      ],
+      "matched_expected": 1,
+      "duration_sec": 1.048,
+      "report": "review-dolyk2_w/report.json",
+      "model_calls": 0,
+      "format_retries": 0,
+      "failed_units": 0,
+      "reported_usage": [],
+      "needs_verification_count": 0
+    },
+    {
+      "path": "null_fixed.c",
+      "kind": "clean",
+      "run_status": "completed",
+      "predictions": [],
+      "matched_expected": 0,
+      "duration_sec": 1.1,
+      "report": "review-htsj1a_f/report.json",
+      "model_calls": 0,
+      "format_retries": 0,
+      "failed_units": 0,
+      "reported_usage": [],
+      "needs_verification_count": 0
+    },
+    {
+      "path": "bounds_bad.c",
+      "kind": "defect",
+      "run_status": "completed",
+      "predictions": [
+        {
+          "start": 4,
+          "end": 4,
+          "rule": "arrayIndexOutOfBounds"
+        }
+      ],
+      "matched_expected": 1,
+      "duration_sec": 0.944,
+      "report": "review-arswqutm/report.json",
+      "model_calls": 0,
+      "format_retries": 0,
+      "failed_units": 0,
+      "reported_usage": [],
+      "needs_verification_count": 0
+    },
+    {
+      "path": "bounds_fixed.c",
+      "kind": "clean",
+      "run_status": "completed",
+      "predictions": [],
+      "matched_expected": 0,
+      "duration_sec": 0.839,
+      "report": "review-0u4f8y8l/report.json",
+      "model_calls": 0,
+      "format_retries": 0,
+      "failed_units": 0,
+      "reported_usage": [],
+      "needs_verification_count": 0
+    },
+    {
+      "path": "leak_bad.c",
+      "kind": "defect",
+      "run_status": "completed",
+      "predictions": [
+        {
+          "start": 6,
+          "end": 6,
+          "rule": "memleak"
+        }
+      ],
+      "matched_expected": 1,
+      "duration_sec": 0.885,
+      "report": "review-ijavs5_k/report.json",
+      "model_calls": 0,
+      "format_retries": 0,
+      "failed_units": 0,
+      "reported_usage": [],
+      "needs_verification_count": 0
+    },
+    {
+      "path": "leak_fixed.c",
+      "kind": "clean",
+      "run_status": "completed",
+      "predictions": [],
+      "matched_expected": 0,
+      "duration_sec": 1.091,
+      "report": "review-sd4m0thb/report.json",
+      "model_calls": 0,
+      "format_retries": 0,
+      "failed_units": 0,
+      "reported_usage": [],
+      "needs_verification_count": 0
+    },
+    {
+      "path": "contract_ok.c",
+      "kind": "clean",
+      "run_status": "completed",
+      "predictions": [],
+      "matched_expected": 0,
+      "duration_sec": 0.999,
+      "report": "review-06v1j_x2/report.json",
+      "model_calls": 0,
+      "format_retries": 0,
+      "failed_units": 0,
+      "reported_usage": [],
+      "needs_verification_count": 0
+    },
+    {
+      "path": "conditional.c",
+      "kind": "needs_context",
+      "run_status": "completed",
+      "predictions": [
+        {
+          "start": 9,
+          "end": 9,
+          "rule": "arrayIndexOutOfBounds"
+        }
+      ],
+      "matched_expected": 0,
+      "duration_sec": 0.884,
+      "report": "review-jssfcdhy/report.json",
+      "model_calls": 0,
+      "format_retries": 0,
+      "failed_units": 0,
+      "reported_usage": [],
+      "needs_verification_count": 0
+    },
+    {
+      "path": "needs_context.c",
+      "kind": "needs_context",
+      "run_status": "completed",
+      "predictions": [],
+      "matched_expected": 0,
+      "duration_sec": 0.841,
+      "report": "review-x0_cvev2/report.json",
+      "model_calls": 0,
+      "format_retries": 0,
+      "failed_units": 0,
+      "reported_usage": [],
+      "needs_verification_count": 0
+    }
+  ]
+}

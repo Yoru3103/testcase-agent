@@ -1,0 +1,8 @@
+- rule_id: C-BOUNDS
+  guide: 检查指针、长度、索引和整数运算边界。区分语言未定义行为和合法运算的业务风险。
+- rule_id: C-LIFETIME
+  guide: 检查资源生命周期、所有权、错误路径清理和未初始化使用。
+- rule_id: C-CONTRACT
+  guide: 只依据已提供的接口契约判定出参、返回值和前置条件，不默认失败时出参必须清零或保持原值。
+- rule_id: EMBEDDED-CONTEXT
+  guide: ISR、锁、MMIO、DMA、栈预算和循环问题需明确执行条件；缺少资料时标明待验证。

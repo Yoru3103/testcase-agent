@@ -1,0 +1,14 @@
+{
+  "provider": "local",
+  "base_url": "http://localhost:8080/v1",
+  "model_id": "replace-with-your-deployed-model-id",
+  "quantization": "unknown",
+  "server_version": "unknown",
+  "chat_template": "unknown",
+  "context_window": 32768,
+  "max_output_tokens": 4096,
+  "request_timeout_sec": 120,
+  "network_retries": 1,
+  "structured_output": "prompt",
+  "reasoning_mode": "default"
+}

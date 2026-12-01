@@ -1,0 +1,11 @@
+{
+  "target_id": "generic-c11-32bit-fixtures",
+  "image": "testcase-agent/code-review:1",
+  "platform": "unix32",
+  "c_standard": "c11",
+  "defines": {},
+  "include_dirs": [],
+  "timeout_sec": 90,
+  "memory_mb": 512,
+  "cpus": 1
+}

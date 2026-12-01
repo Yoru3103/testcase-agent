@@ -1,0 +1,216 @@
+{
+  "verified_at": "2026-12-01T15:37:31+08:00",
+  "model": "local Qwen3-0.6B Q8_0",
+  "dataset": "development fixture null_pointer.c; not frozen evaluation",
+  "scope": "Structured review execution and evidence rejection; not a production-quality acceptance",
+  "evidence_check_relaxed": false,
+  "attempts": [
+    {
+      "run_id": "review-ps37_vsv",
+      "scenario": "model_only_before_contract_fix",
+      "run_status": "failed",
+      "json_and_candidate_shape_valid": true,
+      "model_candidate_count": 1,
+      "accepted_finding_count": 0,
+      "rejected_candidates": [
+        {
+          "unit_id": "U00001",
+          "reason": "code_quote 与指定行范围源码不一致",
+          "candidate": {
+            "file_path": "null_pointer.c",
+            "line_start": 1,
+            "line_end": 5,
+            "code_quote": "int dev_read(void)\nL1: int *value = 0;\nL2: {\nL3:     int *value = 0;\nL4:     return *value;\nL5: }",
+            "rule_id": "C-BOUNDS",
+            "category": "Code",
+            "severity": "low",
+            "title": "Pointer Initialization",
+            "trigger_condition": "The pointer 'value' is initialized to 0, which is a valid value for a read operation.",
+            "current_behavior": "The function returns the value of the pointer.",
+            "expected_behavior": "The function should return the read value of the device.",
+            "evidence_refs": [
+              "SRC:null_pointer.c"
+            ],
+            "impact": "The pointer initialization may be valid but does not address potential issues with data retrieval.",
+            "suggestion": "Ensure that the pointer is properly initialized and that the read operation is correctly implemented."
+          }
+        }
+      ],
+      "tool_diagnostics": [],
+      "usage": {
+        "model_calls": 1,
+        "network_retries": 0,
+        "format_retries": 0,
+        "reserved_token_upper_bound": 5244,
+        "reported_usage": [
+          {
+            "completion_tokens": 251,
+            "prompt_tokens": 1146,
+            "total_tokens": 1397,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 3,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          }
+        ],
+        "budget_method": "UTF-8 bytes as conservative input token bound; reserve max output and configured network attempts"
+      },
+      "report_relative_to_repo": "output/review-ps37_vsv/report.json"
+    },
+    {
+      "run_id": "review-ukrizgem",
+      "scenario": "with_cppcheck_before_contract_fix",
+      "run_status": "failed",
+      "json_and_candidate_shape_valid": true,
+      "model_candidate_count": 1,
+      "accepted_finding_count": 0,
+      "rejected_candidates": [
+        {
+          "unit_id": "U00001",
+          "reason": "候选引用了未知 rule_id",
+          "candidate": {
+            "file_path": "null_pointer.c",
+            "line_start": 4,
+            "line_end": 5,
+            "code_quote": "L5:     return *value;",
+            "rule_id": "nullPointer",
+            "category": "error",
+            "severity": "high",
+            "title": "Null pointer dereference: value",
+            "trigger_condition": "The code line 5 returns *value without initializing it to a valid pointer value.",
+            "current_behavior": "The code returns *value without initializing it to a valid pointer value.",
+            "expected_behavior": "The code should initialize *value to a valid pointer value before returning it.",
+            "evidence_refs": [
+              "SRC:null_pointer.c",
+              "DIAG:0001"
+            ],
+            "impact": "This null pointer dereference can lead to undefined behavior and potential crashes in applications using the pointer.",
+            "suggestion": "Ensure *value is initialized to a valid pointer before returning it."
+          }
+        }
+      ],
+      "tool_diagnostics": [
+        {
+          "diagnostic_id": "DIAG:0001",
+          "tool": "cppcheck",
+          "rule_id": "nullPointer",
+          "severity": "error",
+          "message": "Null pointer dereference: value",
+          "file_path": "null_pointer.c",
+          "line": 4
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "network_retries": 0,
+        "format_retries": 0,
+        "reserved_token_upper_bound": 5442,
+        "reported_usage": [
+          {
+            "completion_tokens": 227,
+            "prompt_tokens": 1215,
+            "total_tokens": 1442,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 524,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          }
+        ],
+        "budget_method": "UTF-8 bytes as conservative input token bound; reserve max output and configured network attempts"
+      },
+      "report_relative_to_repo": "output/review-ukrizgem/report.json"
+    },
+    {
+      "run_id": "review-5w9q9jri",
+      "scenario": "with_cppcheck_after_contract_fix",
+      "run_status": "failed",
+      "json_and_candidate_shape_valid": true,
+      "model_candidate_count": 1,
+      "accepted_finding_count": 0,
+      "rejected_candidates": [
+        {
+          "unit_id": "U00001",
+          "reason": "code_quote 与指定行范围源码不一致",
+          "candidate": {
+            "file_path": "null_pointer.c",
+            "line_start": 1,
+            "line_end": 5,
+            "code_quote": "int dev_read(void)\n    {\n        int *value = 0;\n        return *value;\n    }",
+            "rule_id": "C-BOUNDS",
+            "category": "C-BOUNDS",
+            "severity": "medium",
+            "title": "Null pointer dereference",
+            "trigger_condition": "null_pointer.c, line 4",
+            "current_behavior": "return *value",
+            "expected_behavior": "return value",
+            "evidence_refs": [
+              "SRC:null_pointer.c",
+              "DIAG:0001"
+            ],
+            "impact": "Potential null pointer dereference in read function",
+            "suggestion": "Ensure *value is properly initialized before returning"
+          }
+        }
+      ],
+      "tool_diagnostics": [
+        {
+          "diagnostic_id": "DIAG:0001",
+          "tool": "cppcheck",
+          "rule_id": "nullPointer",
+          "severity": "error",
+          "message": "Null pointer dereference: value",
+          "file_path": "null_pointer.c",
+          "line": 4
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "network_retries": 0,
+        "format_retries": 0,
+        "reserved_token_upper_bound": 6025,
+        "reported_usage": [
+          {
+            "completion_tokens": 206,
+            "prompt_tokens": 1397,
+            "total_tokens": 1603,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 122,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          }
+        ],
+        "budget_method": "UTF-8 bytes as conservative input token bound; reserve max output and configured network attempts"
+      },
+      "report_relative_to_repo": "output/review-5w9q9jri/report.json"
+    }
+  ],
+  "static_only_reference": {
+    "run_id": "review-h3p4097h",
+    "run_status": "completed",
+    "mode": "static_only",
+    "diagnostics": [
+      {
+        "diagnostic_id": "DIAG:0001",
+        "tool": "cppcheck",
+        "rule_id": "nullPointer",
+        "severity": "error",
+        "message": "Null pointer dereference: value",
+        "file_path": "null_pointer.c",
+        "line": 4
+      }
+    ],
+    "report_relative_to_repo": "output/review-h3p4097h/report.json"
+  }
+}
