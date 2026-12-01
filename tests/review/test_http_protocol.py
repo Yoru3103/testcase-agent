@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from testcase_agent.agent.llm import ModelProfile, OpenAICompatibleModel
+from testcase_agent.review.llm import ReviewModelProfile, ReviewOpenAICompatibleModel
 from testcase_agent.review.runner import run_review
 from conftest import candidate
 
@@ -49,8 +49,8 @@ def server(retry=False):
 
 def test_actual_sdk_wire_and_workflow(request_for, tmp_path):
     with server() as (base_url, requests):
-        profile = ModelProfile(base_url=base_url, model_id="fixture", structured_output="json_schema")
-        model = OpenAICompatibleModel(base_url=base_url, api_key="test-only", model="fixture", provider="local", profile=profile)
+        profile = ReviewModelProfile(base_url=base_url, model_id="fixture", structured_output="json_schema")
+        model = ReviewOpenAICompatibleModel(base_url=base_url, api_key="test-only", model="fixture", provider="local", profile=profile)
         report, _ = run_review(request_for, tmp_path / "out", model=model)
     assert report.run_status == "completed"
     assert len(report.findings) == 1
@@ -66,8 +66,8 @@ def test_actual_sdk_wire_and_workflow(request_for, tmp_path):
 
 def test_network_retry_counter_is_separate(request_for, tmp_path):
     with server(retry=True) as (base_url, requests):
-        profile = ModelProfile(base_url=base_url, model_id="fixture", network_retries=1)
-        model = OpenAICompatibleModel(base_url=base_url, api_key="test-only", model="fixture", provider="local", profile=profile)
+        profile = ReviewModelProfile(base_url=base_url, model_id="fixture", network_retries=1)
+        model = ReviewOpenAICompatibleModel(base_url=base_url, api_key="test-only", model="fixture", provider="local", profile=profile)
         report, _ = run_review(request_for, tmp_path / "out", model=model)
     assert report.run_status == "completed"
     assert len(requests) == 2

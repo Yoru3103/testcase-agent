@@ -9,11 +9,12 @@ from pathlib import Path
 from openai import APIError
 from pydantic import ValidationError
 
-from ..agent.llm import TextModel, model_from_env
+from ..agent.llm import TextModel
 from ..codebase.patch import parse_patch
 from ..codebase.snapshot import create_snapshot, digest
 from ..sandbox.static_check import load_target, run_static_check
 from .context import make_units
+from .llm import review_model_from_env
 from .models import ModelFindings, ReviewReport, ReviewRequest
 from .prompts import SYSTEM, make_prompt, response_schema
 from .report import write_report
@@ -92,9 +93,11 @@ def run_review(request: ReviewRequest, output_root: Path, *, model: TextModel | 
         context_limit = request.max_context_bytes
         if not request.static_only:
             if model is None:
-                model = model_from_env(request.model_profile)
+                model = review_model_from_env(request.model_profile)
             profile = getattr(model, "profile", None)
             if profile:
+                if profile.max_output_tokens is not None and request.max_output_tokens > profile.max_output_tokens:
+                    raise ValueError("请求输出预算超过 ReviewModelProfile.max_output_tokens")
                 report.model_profile = profile.model_dump()
                 context_limit = min(context_limit, max(1024, profile.context_window - request.max_output_tokens - 6000))
             else:
