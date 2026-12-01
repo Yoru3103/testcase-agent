@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -ne 2 ]]; then
-    printf 'Usage: %s <installed-sdk-prefix> <case.c>\n' "$0" >&2
+if [[ $# -lt 2 || $# -gt 3 ]]; then
+    printf 'Usage: %s <installed-sdk-prefix> <case.c> [output-dir]\n' "$0" >&2
     exit 2
 fi
 
@@ -18,7 +18,12 @@ if [[ ! -f "$case_source" || "$case_source" != *.c ]]; then
 fi
 
 mkdir -p "$repo_dir/output"
-case_out="$(mktemp -d "$repo_dir/output/mc-sdk-case.XXXXXX")"
+if [[ $# -eq 3 ]]; then
+    mkdir -- "$3"
+    case_out="$(realpath -e -- "$3")"
+else
+    case_out="$(mktemp -d "$repo_dir/output/mc-sdk-case.XXXXXX")"
+fi
 cp -- "$case_source" "$case_out/case.c"
 cp -- "$sdk_prefix/share/mc-embedded-runtime-sdk/mc-sdk-build-info.txt" \
     "$case_out/sdk-build-info.txt"

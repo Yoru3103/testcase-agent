@@ -1,15 +1,33 @@
 import argparse
+import json
+from pathlib import Path
 
 from openai import APIError
 
 from .agent.llm import model_from_env
+from.sandbox.build_case import build_case
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="testcase-agent")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("llm-smoke", help="测试模型 API 连通性")
-    parser.parse_args()
+    build = commands.add_parser("build-case", help="在 Docker 中构建一条 C 用例")
+    build.add_argument("--target", required=True)
+    build.add_argument("--sdk-prefix", type=Path, required=True)
+    build.add_argument("--source", type=Path, required=True)
+    args = parser.parse_args()
+
+    if args.command == "build-case":
+        try:
+            result = build_case(
+                Path.cwd(), args.target, args.sdk_prefix, args.source
+            )
+        except (KeyError, OSError, ValueError) as exc:
+            parser.exit(2, f"构建入口错误：{exc}\n")
+
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["status"] == "built" else 1
 
     try:
         reply = model_from_env().complete(
